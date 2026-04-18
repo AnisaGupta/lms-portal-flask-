@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}All Submissions • LMS{% endblock %}
+{% block page_title %}All Submissions{% endblock %}
+{% block page_subtitle %}Review and manage student work{% endblock %}
+
+{% block content %}
+
+<!-- SUMMARY -->
+<section class="grid grid-3">
+
+  <div class="stat-card">
+    <div class="stat-label">Total</div>
+    <div class="stat-value">{{ submissions|length }}</div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-label">Submitted</div>
+    <div class="stat-value">
+      {{ submissions | selectattr("status", "equalto", "submitted") | list | length }}
+    </div>
+  </div>
+
+  <div class="stat-card">
+    <div class="stat-label">Graded</div>
+    <div class="stat-value">
+      {{ submissions | selectattr("status", "equalto", "graded") | list | length }}
+    </div>
+  </div>
+
+</section>
+
+<!-- FILTERS -->
+<section class="card mt-18">
+
+  <div class="card-head">
+    <div>
+      <div class="card-title">Filters</div>
+      <div class="card-sub">Refine submissions list</div>
+    </div>
+  </div>
+
+  <form method="get" class="form" style="padding:12px; display:flex; gap:12px; flex-wrap:wrap;">
+
+    <select name="course" class="input">
+      <option value="">All Courses</option>
+      {% for c in courses %}
+        <option value="{{ c.code }}">{{ c.code }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="status" class="input">
+      <option value="">All Status</option>
+      <option value="submitted">Submitted</option>
+      <option value="graded">Graded</option>
+      <option value="pending">Pending</option>
+    </select>
+
+    <button class="btn btn-primary" type="submit">Apply</button>
+
+  </form>
+
+</section>
+
+<!-- TABLE -->
+<section class="card mt-18">
+
+  <div class="card-head">
+    <div>
+      <div class="card-title">Submissions</div>
+      <div class="card-sub">All student uploads across courses</div>
+    </div>
+  </div>
+
+  <div class="table">
+
+    <div class="t-head">
+      <div>Student</div>
+      <div>Assignment</div>
+      <div>Course</div>
+      <div>Time</div>
+      <div>Status</div>
+      <div>Action</div>
+    </div>
+
+    {% for s in submissions %}
+
+    <div class="t-row">
+
+      <div class="t-title">
+        <div class="t-main">{{ s.student_name }}</div>
+      </div>
+
+      <div>{{ s.assignment_title }}</div>
+
+      <div class="mono">{{ s.course_code }}</div>
+
+      <div class="t-due">{{ s.submitted_at }}</div>
+
+      <div>
+        {% if s.status == 'submitted' %}
+          <span class="chip chip-orange">Submitted</span>
+        {% elif s.status == 'graded' %}
+          <span class="chip chip-green">Graded</span>
+        {% else %}
+          <span class="chip">Pending</span>
+        {% endif %}
+      </div>
+
+      <div class="t-actions">
+        <a class="btn btn-ghost" href="{{ s.file_url }}" target="_blank">
+          View
+        </a>
+        <a class="btn btn-primary" href="#">
+          Grade
+        </a>
+      </div>
+
+    </div>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% endblock %}

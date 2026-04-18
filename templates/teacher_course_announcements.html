@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Manage Announcements • {{ course.code }}{% endblock %}
+{% block page_title %}Manage announcements{% endblock %}
+{% block page_subtitle %}{{ course.code }} • {{ course.title }}{% endblock %}
+
+{% block content %}
+  <section class="grid grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Announcements for this course</div>
+          <div class="card-sub">Pinned messages students will see</div>
+        </div>
+        <div class="pill">
+          <span class="dot"></span>
+          <span>{{ announcements|length }} total</span>
+        </div>
+      </div>
+
+      <div class="list">
+        {% for a in announcements %}
+          <div class="list-item">
+            <div class="pulse" style="--accent: {{ course.accent }};"></div>
+            <div class="list-main">
+              <div class="list-title">
+                <span>{{ a.title }}</span>
+              </div>
+              <div class="list-sub">{{ a.body }}</div>
+            </div>
+            <div class="list-meta">
+              {{ a.posted_at[:16].replace('T', ' ') }}
+              <form method="post" action="{{ url_for('teacher_delete_announcement', announcement_id=a.id) }}" style="margin-top:6px;" onsubmit="return confirm('Delete this announcement?');">
+                <button class="btn btn-ghost" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">New announcement</div>
+          <div class="card-sub">Share an update with the class</div>
+        </div>
+      </div>
+
+      <form method="post" class="form" style="padding: 12px 12px 16px;">
+        <label class="field">
+          <span class="label">Title</span>
+          <input name="title" placeholder="e.g., Quiz postponed" required />
+        </label>
+
+        <label class="field">
+          <span class="label">Body</span>
+          <input name="body" placeholder="Short description of the update" required />
+        </label>
+
+        <button class="btn btn-primary btn-full" type="submit">Post announcement</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+

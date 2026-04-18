@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}LMS Portal{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    {% if me %}
+      <div class="app-shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <div class="brand-mark">L</div>
+            <div class="brand-text">
+              <div class="brand-title">LMS Portal</div>
+              <div class="brand-subtitle">Student Dashboard</div>
+            </div>
+          </div>
+
+          <nav class="nav">
+            {% if me.role == 'teacher' %}
+
+<a class="nav-link {% if request.path.startswith('/teacher/dashboard') %}active{% endif %}"
+   href="{{ url_for('teacher_dashboard') }}">
+  <span class="nav-ic">🏠</span> Dashboard
+</a>
+
+<!-- TEACHER ONLY MENU -->
+
+
+
+{% else %}
+
+<a class="nav-link {% if request.path.startswith('/dashboard') %}active{% endif %}"
+   href="{{ url_for('dashboard') }}">
+  <span class="nav-ic">🏠</span> Dashboard
+</a>
+
+
+
+{% endif %}
+            <a class="nav-link {% if request.path.startswith('/classwork') %}active{% endif %}" href="{{ url_for('classwork') }}">
+              <span class="nav-ic">📚</span> Classwork
+            </a>
+            <a class="nav-link {% if request.path.startswith('/assignments') %}active{% endif %}" href="{{ url_for('assignments') }}">
+              <span class="nav-ic">📝</span> Assignments
+            </a>
+            <a class="nav-link {% if request.path.startswith('/calendar') %}active{% endif %}" href="{{ url_for('calendar') }}">
+              <span class="nav-ic">🗓️</span> Calendar
+            </a>
+            <a class="nav-link {% if request.path.startswith('/profile') %}active{% endif %}" href="{{ url_for('profile') }}">
+              <span class="nav-ic">👤</span> Profile
+            </a>
+          </nav>
+
+          <div class="sidebar-card">
+            <div class="tiny-muted">Logged in as</div>
+            <div class="profile-mini">
+              <div class="avatar" style="--av: {{ me['avatar_color'] }};">
+                {{ me['full_name'][0] }}
+              </div>
+              <div>
+                <div class="profile-name">{{ me["full_name"] }}</div>
+                <div class="profile-sub">{{ me["student_id"] }} • {{ me["email"] }}</div>
+              </div>
+            </div>
+
+            <form method="post" action="{{ url_for('logout') }}">
+              <button class="btn btn-ghost btn-full" type="submit">Log out</button>
+            </form>
+          </div>
+        </aside>
+
+        <main class="main">
+          <header class="topbar">
+            <div>
+              <div class="topbar-title">{% block page_title %}{% endblock %}</div>
+              <div class="topbar-sub">{% block page_subtitle %}{% endblock %}</div>
+            </div>
+            <div class="topbar-actions">
+              <div class="pill">
+                <span class="dot"></span>
+                <span>{{ now.strftime("%a, %d %b %Y") }}</span>
+              </div>
+              <a class="btn btn-primary" href="{{ url_for('assignments') }}">View due work</a>
+            </div>
+          </header>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="flash-wrap">
+                {% for category, msg in messages %}
+                  <div class="flash {{ category }}">{{ msg }}</div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          {% block content %}{% endblock %}
+          <footer class="footer">
+            <div>Prototype LMS • Flask + SQLite</div>
+            <div class="tiny-muted">Made for college submission</div>
+          </footer>
+        </main>
+      </div>
+    {% else %}
+      {% block auth_content %}{% endblock %}
+    {% endif %}
+  </body>
+</html>
+

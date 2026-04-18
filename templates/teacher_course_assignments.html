@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Manage Assignments • {{ course.code }}{% endblock %}
+{% block page_title %}Manage assignments{% endblock %}
+{% block page_subtitle %}{{ course.code }} • {{ course.title }}{% endblock %}
+
+{% block content %}
+  <section class="grid grid-2">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">Assignments for this course</div>
+          <div class="card-sub">Create, review, and remove tasks</div>
+        </div>
+        <div class="pill">
+          <span class="dot"></span>
+          <span>{{ assignments|length }} total</span>
+        </div>
+      </div>
+
+      <div class="table">
+        <div class="t-head">
+          <div>Title</div>
+          <div>Due at</div>
+          <div>Points</div>
+          <div></div>
+        </div>
+
+        {% for a in assignments %}
+          <div class="t-row">
+            <div class="t-title">
+              <div class="t-main">{{ a.title }}</div>
+              <div class="t-sub">{{ a.description }}</div>
+            </div>
+            <div class="t-due">{{ a.due_at[:16].replace('T', ' ') }}</div>
+            <div class="mono">{{ a.points }}</div>
+            <div class="t-actions">
+              <form method="post" action="{{ url_for('teacher_delete_assignment', assignment_id=a.id) }}" onsubmit="return confirm('Delete this assignment?');">
+                <button class="btn btn-ghost" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <div class="card-title">New assignment</div>
+          <div class="card-sub">Quickly add a task for students</div>
+        </div>
+      </div>
+
+      <form method="post" class="form" style="padding: 12px 12px 16px;">
+        <label class="field">
+          <span class="label">Title</span>
+          <input name="title" placeholder="e.g., Project Proposal" required />
+        </label>
+
+        <label class="field">
+          <span class="label">Description</span>
+          <input name="description" placeholder="Optional short description" />
+        </label>
+
+        <label class="field">
+          <span class="label">Due at (ISO format)</span>
+          <input name="due_at" placeholder="2026-04-20T23:00" required />
+        </label>
+
+        <label class="field">
+          <span class="label">Points</span>
+          <input name="points" type="number" min="0" step="1" value="100" />
+        </label>
+
+        <button class="btn btn-primary btn-full" type="submit">Create assignment</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
+

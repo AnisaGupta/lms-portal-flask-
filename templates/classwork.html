@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Classwork • LMS{% endblock %}
+{% block page_title %}Classwork{% endblock %}
+{% block page_subtitle %}Course spaces, resources, and activity overview{% endblock %}
+
+{% block content %}
+  <section class="grid grid-2">
+    {% for c in courses %}
+      <div class="card course-space" style="--accent: {{ c['accent'] }};">
+        <div class="space-top">
+          <div>
+            <div class="space-code">{{ c["code"] }}</div>
+            <div class="space-title">{{ c["title"] }}</div>
+            <div class="space-sub">{{ c["instructor"] }} • {{ c["term"] }}</div>
+          </div>
+          <div class="space-pill">
+            <span class="mono">{{ c["assignment_count"] }}</span>
+            <span class="tiny-muted">tasks</span>
+          </div>
+        </div>
+
+        <div class="space-body">
+          <div class="resource">
+            <div class="resource-ic">📄</div>
+            <div>
+              <div class="resource-title">Syllabus</div>
+              <div class="resource-sub">Course outline & grading policy</div>
+            </div>
+            <button class="btn btn-ghost" type="button" disabled>Open</button>
+          </div>
+          <div class="resource">
+            <div class="resource-ic">🎥</div>
+            <div>
+              <div class="resource-title">Lecture recordings</div>
+              <div class="resource-sub">Watch past sessions anytime</div>
+            </div>
+            <button class="btn btn-ghost" type="button" disabled>Open</button>
+          </div>
+          <div class="resource">
+            <div class="resource-ic">🧪</div>
+            <div>
+              <div class="resource-title">Lab sheets</div>
+              <div class="resource-sub">Practice sets & solutions</div>
+            </div>
+            <button class="btn btn-ghost" type="button" disabled>Open</button>
+          </div>
+        </div>
+
+        <div class="space-actions">
+          <a class="btn btn-primary" href="{{ url_for('assignments') }}">Go to assignments</a>
+          <a class="btn btn-ghost" href="{{ url_for('calendar') }}">See schedule</a>
+        </div>
+      </div>
+    {% endfor %}
+  </section>
+{% endblock %}
+

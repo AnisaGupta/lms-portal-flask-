@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Teacher Login • LMS{% endblock %}
+
+{% block auth_content %}
+  <div class="auth-bg">
+    <div class="auth-shell">
+      <div class="auth-left">
+        <div class="auth-badge">Learning Management System</div>
+        <h1 class="auth-h1">Welcome back, Teacher</h1>
+        <p class="auth-p">
+          Sign in to manage assignments, announcements, and course activity for your classes.
+        </p>
+
+        <div class="auth-features">
+          <div class="feature">
+            <div class="feature-ic">📝</div>
+            <div>
+              <div class="feature-title">Create assignments</div>
+              <div class="feature-sub">Post new tasks with due dates and points.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-ic">📢</div>
+            <div>
+              <div class="feature-title">Share announcements</div>
+              <div class="feature-sub">Keep students updated with class notices.</div>
+            </div>
+          </div>
+          <div class="feature">
+            <div class="feature-ic">📊</div>
+            <div>
+              <div class="feature-title">Track submissions</div>
+              <div class="feature-sub">See which students have submitted their work.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-top">
+          <div class="auth-logo">T</div>
+          <div>
+            <div class="auth-card-title">Teacher Login</div>
+            <div class="auth-card-sub">Use your Teacher ID and password</div>
+          </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-wrap">
+              {% for category, msg in messages %}
+                <div class="flash {{ category }}">{{ msg }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post" class="form">
+          <label class="field">
+            <span class="label">Teacher ID</span>
+            <input name="teacher_id" value="{{ teacher_id }}" placeholder="e.g., TCH001" autocomplete="username" required />
+          </label>
+
+          <label class="field">
+            <span class="label">Password</span>
+            <input type="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+          </label>
+
+          <div class="row">
+            <label class="check">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <a class="link" href="#" onclick="return false;">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-primary btn-full" type="submit">Sign in</button>
+
+          <div class="auth-tip">
+            Demo: <b>TCH001</b> / <b>Teacher@123</b>
+          </div>
+        </form>
+
+        <div class="auth-footer">
+          <span class="tiny-muted">Teacher access for managing course content.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+

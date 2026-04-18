@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Assignments • LMS{% endblock %}
+{% block page_title %}Assignments{% endblock %}
+{% block page_subtitle %}All tasks across your enrolled courses{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Your assignments</div>
+        <div class="card-sub">Submit items to mark them complete (prototype)</div>
+      </div>
+      <div class="pill">
+        <span class="dot"></span>
+        <span>{{ assignments|length }} items</span>
+      </div>
+    </div>
+
+    <div class="table">
+      <div class="t-head">
+        <div>Course</div>
+        <div>Title</div>
+        <div>Due</div>
+        <div>Points</div>
+        <div>Status</div>
+        <div></div>
+      </div>
+
+      {% for a in assignments %}
+        <div class="t-row">
+          <div class="t-course">
+            <span class="course-dot" style="--accent: {{ a['accent'] }};"></span>
+            <span class="mono">{{ a["code"] }}</span>
+          </div>
+          <div class="t-title">
+            <div class="t-main">{{ a["title"] }}</div>
+            <div class="t-sub">{{ a["description"] }}</div>
+          </div>
+          <div class="t-due">{{ a["due_at"][:16].replace("T"," ") }}</div>
+          <div class="mono">{{ a["points"] }}</div>
+          <div>
+            {% if a["submitted_at"] %}
+              <span class="chip chip-green">Submitted</span>
+            {% else %}
+              <span class="chip chip-orange">Open</span>
+            {% endif %}
+          </div>
+          <div class="t-actions">
+            {% if not a["submitted_at"] %}
+              <form method="post" action="{{ url_for('submit_assignment', assignment_id=a['id']) }}" class="inline">
+                <button class="btn btn-primary" type="submit">Submit</button>
+              </form>
+            {% else %}
+              <button class="btn btn-ghost" type="button" disabled>Done</button>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+

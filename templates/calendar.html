@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Calendar • LMS{% endblock %}
+{% block page_title %}Calendar{% endblock %}
+{% block page_subtitle %}Timeline of due dates and upcoming tasks{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Due date timeline</div>
+        <div class="card-sub">All deadlines across your courses</div>
+      </div>
+      <a class="link" href="{{ url_for('assignments') }}">Assignments list</a>
+    </div>
+
+    <div class="timeline">
+      {% for it in items %}
+        <div class="tl-item">
+          <div class="tl-line">
+            <div class="tl-dot" style="--accent: {{ it['accent'] }};"></div>
+          </div>
+          <div class="tl-card">
+            <div class="tl-top">
+              <div class="tl-title">
+                <span class="mono">{{ it["code"] }}</span>
+                <span>{{ it["title"] }}</span>
+              </div>
+              <div class="tl-meta">{{ it["due_at"][:16].replace("T"," ") }}</div>
+            </div>
+            <div class="tl-actions">
+              {% if it["submitted_at"] %}
+                <span class="chip chip-green">Submitted</span>
+              {% else %}
+                <span class="chip chip-orange">Pending</span>
+                <form method="post" action="{{ url_for('submit_assignment', assignment_id=it['id']) }}" class="inline">
+                  <button class="btn btn-primary" type="submit">Submit</button>
+                </form>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Teacher Dashboard • LMS{% endblock %}
+{% block page_title %}Teacher Dashboard{% endblock %}
+{% block page_subtitle %}Overview of your courses, assignments, and submissions{% endblock %}
+
+{% block content %}
+  <section class="grid grid-3">
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-label">Courses</div>
+        <div class="chip chip-purple">Teaching</div>
+      </div>
+      <div class="stat-value">{{ totals.courses }}</div>
+      <div class="stat-sub">Total courses in the system</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-label">Assignments</div>
+        <div class="chip chip-orange">Posted</div>
+      </div>
+      <div class="stat-value">{{ totals.assignments }}</div>
+      <div class="stat-sub">Across all courses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-top">
+        <div class="stat-label">Submissions</div>
+        <div class="chip chip-green">Received</div>
+      </div>
+      <div class="stat-value">{{ totals.submissions }}</div>
+      <div class="stat-sub">Student submissions recorded</div>
+    </div>
+  </section>
+
+  <section class="card mt-18">
+    <div class="card-head">
+      <div>
+        <div class="card-title">Courses overview</div>
+        <div class="card-sub">Assignments and activity per course</div>
+      </div>
+      <span class="tiny-muted">Select a course below to manage assignments or announcements.</span>
+    </div>
+
+    <div class="table">
+      <div class="t-head">
+        <div>Course</div>
+        <div>Title</div>
+        <div>Instructor</div>
+        <div>Assignments</div>
+        <div>Submissions</div>
+        <div></div>
+      </div>
+
+      {% for c in courses %}
+        <div class="t-row">
+          <div class="t-course">
+            <span class="course-dot" style="--accent: {{ c['accent'] }};"></span>
+            <span class="mono">{{ c["code"] }}</span>
+          </div>
+          <div class="t-title">
+            <div class="t-main">{{ c["title"] }}</div>
+            <div class="t-sub">{{ c["term"] }}</div>
+          </div>
+          <div>{{ c["instructor"] }}</div>
+          <div class="mono">{{ c["assignment_count"] }}</div>
+          <div class="mono">{{ c["submission_count"] }}</div>
+          <div class="t-actions">
+            <a class="btn btn-ghost" href="{{ url_for('teacher_course_assignments', course_id=c['id']) }}">Assignments</a>
+            <a class="btn btn-primary" href="{{ url_for('teacher_course_announcements', course_id=c['id']) }}">Announcements</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}
+

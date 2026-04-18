@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Not found • LMS{% endblock %}
+{% block page_title %}Page not found{% endblock %}
+{% block page_subtitle %}The page you requested doesn’t exist in this prototype{% endblock %}
+
+{% block content %}
+  <section class="card">
+    <div class="empty">
+      <div class="empty-ic">🔎</div>
+      <div class="empty-title">404</div>
+      <div class="empty-sub">Try going back to your dashboard.</div>
+      <a class="btn btn-primary" href="{{ url_for('dashboard') }}">Go to dashboard</a>
+    </div>
+  </section>
+{% endblock %}
+
